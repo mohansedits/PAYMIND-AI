@@ -1,0 +1,569 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PAYMIND AI — Buyers</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d8bfe0fd741d3846===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0B1020',
+        'on-surface': '#F8FAFC',
+        'on-surface-variant': '#94A3B8',
+        'surface-container-low': '#10182B',
+        'surface-container': '#151F35',
+        'surface-container-high': '#1C2942',
+        'surface-container-highest': '#243352',
+        'outline': '#64748B',
+        'outline-variant': '#26334D',
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'brand-indigo': '#6366F1',
+        'primary-container': '#23256B',
+        'on-primary-container': '#E1E0FF',
+        'accent': '#8B5CF6',
+        'accent-container': '#2E1A5E',
+        'on-accent-container': '#E9DDFF',
+        'success': '#10B981',
+        'success-container': '#0B3B2E',
+        'on-success-container': '#A7F3D0',
+        'warning': '#F59E0B',
+        'warning-container': '#452408',
+        'on-warning-container': '#FDE68A',
+        'danger': '#EF4444',
+        'danger-container': '#4C161D',
+        'on-danger-container': '#FECACA',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alatsi"', 'sans-serif'],
+        'headline': ['"Alatsi"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex bg-surface text-on-surface">
+
+    <!-- Desktop Collapsible Sidebar -->
+    <aside id="app-sidebar" class="hidden lg:flex flex-col justify-between w-60 shrink-0 min-h-screen bg-surface-container-low border-r border-outline-variant">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-md flex items-center justify-between border-b border-outline-variant">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-sm min-w-0">
+            <div class="w-8 h-8 rounded bg-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px] text-on-primary" aria-hidden="true">neurology</span>
+            </div>
+            <div class="sidebar-label flex items-center gap-1.5 min-w-0">
+              <span class="font-headline text-title-md text-on-surface tracking-tight">PAYMIND</span>
+              <span class="px-1.5 py-0.5 rounded bg-accent-container text-on-accent-container font-mono text-mono-sm">AI</span>
+            </div>
+          </a>
+          <button id="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar" aria-expanded="true" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span id="sidebar-collapse-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">keyboard_double_arrow_left</span>
+          </button>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="p-gutter-sm flex flex-col gap-1">
+          <a href="../dashboard/Dashboard.html" title="Dashboard" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">space_dashboard</span>
+            <span class="sidebar-label font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="../invoices/Invoices.html" title="Invoices" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">receipt_long</span>
+            <span class="sidebar-label font-label text-label-lg">Invoices</span>
+          </a>
+          <a href="../buyers/Buyers.html" aria-current="page" title="Buyers" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-primary-container text-on-primary-container border border-brand-indigo/30 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">groups</span>
+            <span class="sidebar-label font-label text-label-lg">Buyers</span>
+          </a>
+          <a href="../ai-collections-agent/AiCollectionsAgent.html" title="AI Collections Agent" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">smart_toy</span>
+            <span class="sidebar-label font-label text-label-lg">AI Collections Agent</span>
+          </a>
+          <a href="../buyer-memory/BuyerMemory.html" title="Buyer Memory" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">psychology</span>
+            <span class="sidebar-label font-label text-label-lg">Buyer Memory</span>
+          </a>
+          <a href="../activity/Activity.html" title="Activity" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">history</span>
+            <span class="sidebar-label font-label text-label-lg">Activity</span>
+          </a>
+          <a href="../settings/Settings.html" title="Settings" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">settings</span>
+            <span class="sidebar-label font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-outline-variant">
+        <div class="sidebar-label flex items-center justify-between gap-2 px-2.5 py-2 rounded bg-surface-container border border-outline-variant">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            <span class="font-body text-body-sm text-on-surface-variant">Hindsight + Groq</span>
+          </div>
+          <span class="font-mono text-mono-sm text-on-surface-variant">v1.4</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Navigation Drawer -->
+    <dialog id="mobile-nav-drawer" data-component-id="drawer-left" data-component-type="drawer" data-component-variant="left" aria-labelledby="mobile-nav-title" class="bg-surface-container-low text-on-surface border-r border-outline-variant w-72 max-w-full m-0 p-0 min-h-screen backdrop:bg-surface/80 backdrop:backdrop-blur-sm">
+      <header class="h-16 flex items-center justify-between px-gutter-md border-b border-outline-variant">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 rounded bg-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px] text-on-primary" aria-hidden="true">neurology</span>
+          </div>
+          <h2 id="mobile-nav-title" data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">PAYMIND AI</h2>
+        </div>
+        <button id="mobile-nav-close" type="button" aria-label="Close navigation" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <nav aria-label="Mobile Navigation" class="p-gutter-sm flex flex-col gap-1">
+        <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">space_dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="../invoices/Invoices.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+          <span>Invoices</span>
+        </a>
+        <a href="../buyers/Buyers.html" aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-primary-container text-on-primary-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+          <span>Buyers</span>
+        </a>
+        <a href="../ai-collections-agent/AiCollectionsAgent.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">smart_toy</span>
+          <span>AI Collections Agent</span>
+        </a>
+        <a href="../buyer-memory/BuyerMemory.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">psychology</span>
+          <span>Buyer Memory</span>
+        </a>
+        <a href="../activity/Activity.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span>
+          <span>Activity</span>
+        </a>
+        <a href="../settings/Settings.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </dialog>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Navigation Bar -->
+      <header class="sticky top-0 z-30 h-16 bg-surface-container-low/90 backdrop-blur-md border-b border-outline-variant px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <button id="mobile-nav-open" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex flex-col min-w-0">
+            <div class="flex items-center gap-1.5 text-body-sm text-on-surface-variant">
+              <span>PAYMIND AI</span>
+              <span aria-hidden="true">/</span>
+              <span class="text-on-surface">Buyers</span>
+            </div>
+            <h1 class="font-headline text-headline-md text-on-surface">Buyer Relationships</h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div class="hidden md:flex items-center gap-2 bg-surface-container border border-outline-variant rounded px-3 py-1.5 w-64 focus-within:border-brand-indigo">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search invoices, buyers..." aria-label="Global search" class="bg-transparent border-none p-0 text-body-sm text-on-surface placeholder-on-surface-variant focus:ring-0 w-full">
+          </div>
+          <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container border border-outline-variant text-on-surface-variant">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">calendar_today</span>
+            <span class="font-mono text-mono-sm tabular-nums">Dec 17, 2026</span>
+          </div>
+          <button type="button" aria-label="Notifications (3 unread)" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-primary text-on-primary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">3</span>
+            </span>
+          </button>
+          <button type="button" class="flex items-center gap-2 pl-2 pr-3 py-1 rounded bg-surface-container border border-outline-variant hover:bg-surface-container-high transition-colors duration-state-change">
+            <div class="w-7 h-7 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-sm">RM</div>
+            <div class="hidden xl:flex flex-col text-left">
+              <span class="font-label text-label-md text-on-surface">Rohan Mehta</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Kinetix Supply</span>
+            </div>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-lg max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
+
+        <!-- Toolbar -->
+        <section class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-2 bg-surface-container border border-outline-variant rounded px-3 py-2 w-72 focus-within:border-brand-indigo">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">search</span>
+            <input id="buyer-search" type="search" placeholder="Search buyers by name or email..." aria-label="Search buyers" class="bg-transparent border-none p-0 text-body-sm text-on-surface placeholder-on-surface-variant focus:ring-0 w-full">
+          </div>
+
+          <button id="open-buyer-drawer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-primary text-on-primary hover:bg-brand-indigo transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Add Buyer</span>
+          </button>
+        </section>
+
+        <!-- Buyers Grid -->
+        <section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-md items-stretch">
+          <!-- Buyer 1 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="buyer-card h-full bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Meridian Logistics</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">billing@meridianlogistics.com</p>
+                <p class="font-mono text-mono-sm text-on-surface-variant mt-0.5">+1 (415) 555-0192</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">68% Reliable</span>
+            </header>
+            <div class="grid grid-cols-3 gap-2 border-t border-outline-variant pt-gutter-sm">
+              <div>
+                <p class="font-body text-body-sm text-on-surface-variant">Balance</p>
+                <p class="font-mono text-mono-md text-on-danger-container tabular-nums">$12,650.00</p>
+              </div>
+              <div>
+                <p class="font-body text-body-sm text-on-surface-variant">Invoices</p>
+                <p class="font-mono text-mono-md text-on-surface tabular-nums">4</p>
+              </div>
+              <div>
+                <p class="font-body text-body-sm text-on-surface-variant">Last Paid</p>
+                <p class="font-body text-body-sm text-on-surface tabular-nums">Nov 18, 2026</p>
+              </div>
+            </div>
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+              <a href="../buyer-memory/BuyerMemory.html" class="font-label text-label-md text-on-accent-container hover:underline">3 Memories</a>
+              <button type="button" data-buyer="Meridian Logistics" class="view-buyer-btn px-3 py-1.5 rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container-highest transition-colors duration-state-change">View Details</button>
+            </footer>
+          </article>
+
+          <!-- Buyer 2 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="buyer-card h-full bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Apex Industrial Supplies</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">ap@apexindustrial.io</p>
+                <p class="font-mono text-mono-sm text-on-surface-variant mt-0.5">+1 (312) 555-0148</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">92% Reliable</span>
+            </header>
+            <div class="grid grid-cols-3 gap-2 border-t border-outline-variant pt-gutter-sm">
+              <div>
+                <p class="font-body text-body-sm text-on-surface-variant">Balance</p>
+                <p class="font-mono text-mono-md text-on-surface tabular-nums">$18,400.00</p>
+              </div>
+              <div>
+                <p class="font-body text-body-sm text-on-surface-variant">Invoices</p>
+                <p class="font-mono text-mono-md text-on-surface tabular-nums">6</p>
+              </div>
+              <div>
+                <p class="font-body text-body-sm text-on-surface-variant">Last Paid</p>
+                <p class="font-body text-body-sm text-on-surface tabular-nums">Dec 02, 2026</p>
+              </div>
+            </div>
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+              <a href="../buyer-memory/BuyerMemory.html" class="font-label text-label-md text-on-accent-container hover:underline">5 Memories</a>
+              <button type="button" data-buyer="Apex Industrial Supplies" class="view-buyer-btn px-3 py-1.5 rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container-highest transition-colors duration-state-change">View Details</button>
+            </footer>
+          </article>
+
+          <!-- Buyer 3 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="buyer-card h-full bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Veridian Packaging Co.</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">finance@veridianpack.io</p>
+                <p class="font-mono text-mono-sm text-on-surface-variant mt-0.5">+1 (646) 555-0173</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">74% Reliable</span>
+            </header>
+            <div class="grid grid-cols-3 gap-2 border-t border-outline-variant pt-gutter-sm">
+              <div>
+                <p class="font-body text-body-sm text-on-surface-variant">Balance</p>
+                <p class="font-mono text-mono-md text-on-danger-container tabular-nums">$15,200.00</p>
+              </div>
+              <div>
+                <p class="font-body text-body-sm text-on-surface-variant">Invoices</p>
+                <p class="font-mono text-mono-md text-on-surface tabular-nums">5</p>
+              </div>
+              <div>
+                <p class="font-body text-body-sm text-on-surface-variant">Last Paid</p>
+                <p class="font-body text-body-sm text-on-surface tabular-nums">Nov 29, 2026</p>
+              </div>
+            </div>
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+              <a href="../buyer-memory/BuyerMemory.html" class="font-label text-label-md text-on-accent-container hover:underline">4 Memories</a>
+              <button type="button" data-buyer="Veridian Packaging Co." class="view-buyer-btn px-3 py-1.5 rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container-highest transition-colors duration-state-change">View Details</button>
+            </footer>
+          </article>
+
+          <!-- Buyer 4 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="buyer-card h-full bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Solstice Retail Group</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">accounts@solsticeretail.com</p>
+                <p class="font-mono text-mono-sm text-on-surface-variant mt-0.5">+1 (206) 555-0134</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">96% Reliable</span>
+            </header>
+            <div class="grid grid-cols-3 gap-2 border-t border-outline-variant pt-gutter-sm">
+              <div>
+                <p class="font-body text-body-sm text-on-surface-variant">Balance</p>
+                <p class="font-mono text-mono-md text-on-surface tabular-nums">$24,800.00</p>
+              </div>
+              <div>
+                <p class="font-body text-body-sm text-on-surface-variant">Invoices</p>
+                <p class="font-mono text-mono-md text-on-surface tabular-nums">3</p>
+              </div>
+              <div>
+                <p class="font-body text-body-sm text-on-surface-variant">Last Paid</p>
+                <p class="font-body text-body-sm text-on-surface tabular-nums">Dec 14, 2026</p>
+              </div>
+            </div>
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+              <a href="../buyer-memory/BuyerMemory.html" class="font-label text-label-md text-on-accent-container hover:underline">2 Memories</a>
+              <button type="button" data-buyer="Solstice Retail Group" class="view-buyer-btn px-3 py-1.5 rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container-highest transition-colors duration-state-change">View Details</button>
+            </footer>
+          </article>
+
+          <!-- Buyer 5 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="buyer-card h-full bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Northstar Fabrication</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">payables@northstarfab.io</p>
+                <p class="font-mono text-mono-sm text-on-surface-variant mt-0.5">+1 (512) 555-0161</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-danger-container text-on-danger-container font-label text-label-sm">61% Reliable</span>
+            </header>
+            <div class="grid grid-cols-3 gap-2 border-t border-outline-variant pt-gutter-sm">
+              <div>
+                <p class="font-body text-body-sm text-on-surface-variant">Balance</p>
+                <p class="font-mono text-mono-md text-on-danger-container tabular-nums">$10,600.00</p>
+              </div>
+              <div>
+                <p class="font-body text-body-sm text-on-surface-variant">Invoices</p>
+                <p class="font-mono text-mono-md text-on-surface tabular-nums">4</p>
+              </div>
+              <div>
+                <p class="font-body text-body-sm text-on-surface-variant">Last Paid</p>
+                <p class="font-body text-body-sm text-on-surface tabular-nums">Nov 05, 2026</p>
+              </div>
+            </div>
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+              <a href="../buyer-memory/BuyerMemory.html" class="font-label text-label-md text-on-accent-container hover:underline">6 Memories</a>
+              <button type="button" data-buyer="Northstar Fabrication" class="view-buyer-btn px-3 py-1.5 rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container-highest transition-colors duration-state-change">View Details</button>
+            </footer>
+          </article>
+
+          <!-- Buyer 6 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="buyer-card h-full bg-surface-container border border-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Cinder &amp; Oak Hospitality</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">billing@cinderoak.com</p>
+                <p class="font-mono text-mono-sm text-on-surface-variant mt-0.5">+1 (303) 555-0185</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">88% Reliable</span>
+            </header>
+            <div class="grid grid-cols-3 gap-2 border-t border-outline-variant pt-gutter-sm">
+              <div>
+                <p class="font-body text-body-sm text-on-surface-variant">Balance</p>
+                <p class="font-mono text-mono-md text-on-surface tabular-nums">$6,200.00</p>
+              </div>
+              <div>
+                <p class="font-body text-body-sm text-on-surface-variant">Invoices</p>
+                <p class="font-mono text-mono-md text-on-surface tabular-nums">2</p>
+              </div>
+              <div>
+                <p class="font-body text-body-sm text-on-surface-variant">Last Paid</p>
+                <p class="font-body text-body-sm text-on-surface tabular-nums">Dec 10, 2026</p>
+              </div>
+            </div>
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+              <a href="../buyer-memory/BuyerMemory.html" class="font-label text-label-md text-on-accent-container hover:underline">2 Memories</a>
+              <button type="button" data-buyer="Cinder &amp; Oak Hospitality" class="view-buyer-btn px-3 py-1.5 rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container-highest transition-colors duration-state-change">View Details</button>
+            </footer>
+          </article>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Add Buyer Slide-over Drawer -->
+  <dialog id="add-buyer-drawer" data-component-id="drawer-right" data-component-type="drawer" data-component-variant="right" aria-labelledby="drawer-buyer-title" class="bg-surface-container text-on-surface border-l border-outline-variant w-full max-w-md ml-auto mr-0 my-0 p-0 min-h-screen backdrop:bg-surface/80 backdrop:backdrop-blur-sm">
+    <form id="add-buyer-form" novalidate class="min-h-screen flex flex-col justify-between">
+      <div>
+        <header class="flex items-center justify-between px-gutter-lg py-gutter-md border-b border-outline-variant">
+          <div>
+            <h2 id="drawer-buyer-title" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Add Buyer</h2>
+            <p class="text-body-sm text-on-surface-variant">Create a buyer profile &amp; initialize memory bank</p>
+          </div>
+          <button id="close-buyer-drawer" type="button" aria-label="Close drawer" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <div class="p-gutter-lg flex flex-col gap-gutter-md">
+          <div id="buyer-form-error" hidden role="alert" class="p-3 rounded bg-danger-container text-on-danger-container text-body-sm">
+            Please enter a business name and valid email address.
+          </div>
+
+          <div>
+            <label for="buyer-name" class="block font-label text-label-md text-on-surface mb-1.5">Buyer / Business Name</label>
+            <input id="buyer-name" type="text" placeholder="e.g. Horizon Freight Ltd." required class="w-full rounded bg-surface-container-low border border-outline-variant text-on-surface text-body-md focus:border-brand-indigo focus:ring-brand-indigo">
+          </div>
+          <div>
+            <label for="buyer-email" class="block font-label text-label-md text-on-surface mb-1.5">Business Email</label>
+            <input id="buyer-email" type="email" placeholder="ap@horizonfreight.com" required class="w-full rounded bg-surface-container-low border border-outline-variant text-on-surface text-body-md focus:border-brand-indigo focus:ring-brand-indigo">
+          </div>
+          <div>
+            <label for="buyer-phone" class="block font-label text-label-md text-on-surface mb-1.5">Phone Number</label>
+            <input id="buyer-phone" type="tel" placeholder="+1 (312) 555-0199" class="w-full rounded bg-surface-container-low border border-outline-variant text-on-surface font-mono text-mono-md focus:border-brand-indigo focus:ring-brand-indigo">
+          </div>
+          <div>
+            <label for="buyer-details" class="block font-label text-label-md text-on-surface mb-1.5">Business Details &amp; Payment Terms</label>
+            <textarea id="buyer-details" rows="3" placeholder="Net-30 terms, prefers consolidated monthly statements..." class="w-full rounded bg-surface-container-low border border-outline-variant text-on-surface text-body-md focus:border-brand-indigo focus:ring-brand-indigo"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <footer class="px-gutter-lg py-gutter-md border-t border-outline-variant flex items-center justify-end gap-gutter-sm bg-surface-container-low">
+        <button id="cancel-buyer-drawer" type="button" class="px-4 py-2 rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container-highest">Cancel</button>
+        <button type="submit" class="px-4 py-2 rounded bg-primary text-on-primary hover:bg-brand-indigo font-label text-label-md">Save Buyer</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div id="toast" hidden role="status" class="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 rounded-md bg-success-container text-on-success-container border border-success/40 shadow-lg">
+    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+    <span id="toast-msg" class="font-label text-label-md">Buyer profile saved.</span>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('app-sidebar');
+      const collapseBtn = document.getElementById('sidebar-collapse-btn');
+      const collapseIcon = document.getElementById('sidebar-collapse-icon');
+      const labels = document.querySelectorAll('.sidebar-label');
+      let collapsed = false;
+      collapseBtn?.addEventListener('click', () => {
+        collapsed = !collapsed;
+        sidebar.classList.toggle('w-60', !collapsed);
+        sidebar.classList.toggle('w-[72px]', collapsed);
+        labels.forEach((el) => el.classList.toggle('hidden', collapsed));
+        collapseIcon.textContent = collapsed ? 'keyboard_double_arrow_right' : 'keyboard_double_arrow_left';
+        collapseBtn.setAttribute('aria-expanded', String(!collapsed));
+      });
+
+      const mobileDrawer = document.getElementById('mobile-nav-drawer');
+      document.getElementById('mobile-nav-open')?.addEventListener('click', () => mobileDrawer.showModal());
+      document.getElementById('mobile-nav-close')?.addEventListener('click', () => mobileDrawer.close());
+
+      const buyerSearch = document.getElementById('buyer-search');
+      const cards = document.querySelectorAll('.buyer-card');
+      buyerSearch?.addEventListener('input', () => {
+        const q = buyerSearch.value.toLowerCase().trim();
+        cards.forEach((c) => c.classList.toggle('hidden', q && !c.textContent.toLowerCase().includes(q)));
+      });
+
+      const buyerDrawer = document.getElementById('add-buyer-drawer');
+      const form = document.getElementById('add-buyer-form');
+      const formErr = document.getElementById('buyer-form-error');
+      const toast = document.getElementById('toast');
+      document.getElementById('open-buyer-drawer')?.addEventListener('click', () => {
+        formErr.hidden = true;
+        buyerDrawer.showModal();
+      });
+      document.getElementById('close-buyer-drawer')?.addEventListener('click', () => buyerDrawer.close());
+      document.getElementById('cancel-buyer-drawer')?.addEventListener('click', () => buyerDrawer.close());
+
+      form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('buyer-name').value.trim();
+        const email = document.getElementById('buyer-email').value.trim();
+        if (!name || !email.includes('@')) {
+          formErr.hidden = false;
+          return;
+        }
+        formErr.hidden = true;
+        buyerDrawer.close();
+        toast.hidden = false;
+        setTimeout(() => { toast.hidden = true; }, 3200);
+      });
+    })();
+  </script>
+
+
+</body></html>

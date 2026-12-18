@@ -1,0 +1,531 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PAYMIND AI — Invoices</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d8bfe0fd741d3846===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0B1020',
+        'on-surface': '#F8FAFC',
+        'on-surface-variant': '#94A3B8',
+        'surface-container-low': '#10182B',
+        'surface-container': '#151F35',
+        'surface-container-high': '#1C2942',
+        'surface-container-highest': '#243352',
+        'outline': '#64748B',
+        'outline-variant': '#26334D',
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'brand-indigo': '#6366F1',
+        'primary-container': '#23256B',
+        'on-primary-container': '#E1E0FF',
+        'accent': '#8B5CF6',
+        'accent-container': '#2E1A5E',
+        'on-accent-container': '#E9DDFF',
+        'success': '#10B981',
+        'success-container': '#0B3B2E',
+        'on-success-container': '#A7F3D0',
+        'warning': '#F59E0B',
+        'warning-container': '#452408',
+        'on-warning-container': '#FDE68A',
+        'danger': '#EF4444',
+        'danger-container': '#4C161D',
+        'on-danger-container': '#FECACA',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alatsi"', 'sans-serif'],
+        'headline': ['"Alatsi"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alatsi&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex bg-surface text-on-surface">
+
+    <!-- Desktop Collapsible Sidebar -->
+    <aside id="app-sidebar" class="hidden lg:flex flex-col justify-between w-60 shrink-0 min-h-screen bg-surface-container-low border-r border-outline-variant">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-md flex items-center justify-between border-b border-outline-variant">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-sm min-w-0">
+            <div class="w-8 h-8 rounded bg-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px] text-on-primary" aria-hidden="true">neurology</span>
+            </div>
+            <div class="sidebar-label flex items-center gap-1.5 min-w-0">
+              <span class="font-headline text-title-md text-on-surface tracking-tight">PAYMIND</span>
+              <span class="px-1.5 py-0.5 rounded bg-accent-container text-on-accent-container font-mono text-mono-sm">AI</span>
+            </div>
+          </a>
+          <button id="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar" aria-expanded="true" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span id="sidebar-collapse-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">keyboard_double_arrow_left</span>
+          </button>
+        </div>
+
+        <nav aria-label="Primary Navigation" class="p-gutter-sm flex flex-col gap-1">
+          <a href="../dashboard/Dashboard.html" title="Dashboard" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">space_dashboard</span>
+            <span class="sidebar-label font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="../invoices/Invoices.html" aria-current="page" title="Invoices" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-primary-container text-on-primary-container border border-brand-indigo/30 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">receipt_long</span>
+            <span class="sidebar-label font-label text-label-lg">Invoices</span>
+          </a>
+          <a href="../buyers/Buyers.html" title="Buyers" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">groups</span>
+            <span class="sidebar-label font-label text-label-lg">Buyers</span>
+          </a>
+          <a href="../ai-collections-agent/AiCollectionsAgent.html" title="AI Collections Agent" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">smart_toy</span>
+            <span class="sidebar-label font-label text-label-lg">AI Collections Agent</span>
+          </a>
+          <a href="../buyer-memory/BuyerMemory.html" title="Buyer Memory" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">psychology</span>
+            <span class="sidebar-label font-label text-label-lg">Buyer Memory</span>
+          </a>
+          <a href="../activity/Activity.html" title="Activity" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">history</span>
+            <span class="sidebar-label font-label text-label-lg">Activity</span>
+          </a>
+          <a href="../settings/Settings.html" title="Settings" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">settings</span>
+            <span class="sidebar-label font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-outline-variant">
+        <div class="sidebar-label flex items-center justify-between gap-2 px-2.5 py-2 rounded bg-surface-container border border-outline-variant">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            <span class="font-body text-body-sm text-on-surface-variant">Hindsight + Groq</span>
+          </div>
+          <span class="font-mono text-mono-sm text-on-surface-variant">v1.4</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Navigation Drawer -->
+    <dialog id="mobile-nav-drawer" data-component-id="drawer-left" data-component-type="drawer" data-component-variant="left" aria-labelledby="mobile-nav-title" class="bg-surface-container-low text-on-surface border-r border-outline-variant w-72 max-w-full m-0 p-0 min-h-screen backdrop:bg-surface/80 backdrop:backdrop-blur-sm">
+      <header class="h-16 flex items-center justify-between px-gutter-md border-b border-outline-variant">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 rounded bg-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px] text-on-primary" aria-hidden="true">neurology</span>
+          </div>
+          <h2 id="mobile-nav-title" data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">PAYMIND AI</h2>
+        </div>
+        <button id="mobile-nav-close" type="button" aria-label="Close navigation" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <nav aria-label="Mobile Navigation" class="p-gutter-sm flex flex-col gap-1">
+        <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">space_dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="../invoices/Invoices.html" aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-primary-container text-on-primary-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+          <span>Invoices</span>
+        </a>
+        <a href="../buyers/Buyers.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+          <span>Buyers</span>
+        </a>
+        <a href="../ai-collections-agent/AiCollectionsAgent.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">smart_toy</span>
+          <span>AI Collections Agent</span>
+        </a>
+        <a href="../buyer-memory/BuyerMemory.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">psychology</span>
+          <span>Buyer Memory</span>
+        </a>
+        <a href="../activity/Activity.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span>
+          <span>Activity</span>
+        </a>
+        <a href="../settings/Settings.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </dialog>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Navigation Bar -->
+      <header class="sticky top-0 z-30 h-16 bg-surface-container-low/90 backdrop-blur-md border-b border-outline-variant px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <button id="mobile-nav-open" type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex flex-col min-w-0">
+            <div class="flex items-center gap-1.5 text-body-sm text-on-surface-variant">
+              <span>PAYMIND AI</span>
+              <span aria-hidden="true">/</span>
+              <span class="text-on-surface">Invoices</span>
+            </div>
+            <h1 class="font-headline text-headline-md text-on-surface">Invoice Ledger</h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div class="hidden md:flex items-center gap-2 bg-surface-container border border-outline-variant rounded px-3 py-1.5 w-64 focus-within:border-brand-indigo">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search invoices, buyers..." aria-label="Global search" class="bg-transparent border-none p-0 text-body-sm text-on-surface placeholder-on-surface-variant focus:ring-0 w-full">
+          </div>
+          <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container border border-outline-variant text-on-surface-variant">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">calendar_today</span>
+            <span class="font-mono text-mono-sm tabular-nums">Dec 17, 2026</span>
+          </div>
+          <button type="button" aria-label="Notifications (3 unread)" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-primary text-on-primary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">3</span>
+            </span>
+          </button>
+          <button type="button" class="flex items-center gap-2 pl-2 pr-3 py-1 rounded bg-surface-container border border-outline-variant hover:bg-surface-container-high transition-colors duration-state-change">
+            <div class="w-7 h-7 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-sm">RM</div>
+            <div class="hidden xl:flex flex-col text-left">
+              <span class="font-label text-label-md text-on-surface">Rohan Mehta</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Kinetix Supply</span>
+            </div>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-lg max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
+
+        <!-- Action & Filter Toolbar -->
+        <section class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <div class="flex items-center gap-2 bg-surface-container border border-outline-variant rounded px-3 py-2 w-64 focus-within:border-brand-indigo">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">search</span>
+              <input id="invoice-search" type="search" placeholder="Filter by ID or buyer..." aria-label="Filter invoices" class="bg-transparent border-none p-0 text-body-sm text-on-surface placeholder-on-surface-variant focus:ring-0 w-full">
+            </div>
+            <div class="flex items-center gap-1.5" role="group" aria-label="Filter by status">
+              <button type="button" data-filter="all" class="filter-chip px-3 py-2 rounded bg-primary-container text-on-primary-container border border-brand-indigo/30 font-label text-label-md">All (6)</button>
+              <button type="button" data-filter="overdue" class="filter-chip px-3 py-2 rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md">Overdue</button>
+              <button type="button" data-filter="pending" class="filter-chip px-3 py-2 rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md">Pending</button>
+              <button type="button" data-filter="paid" class="filter-chip px-3 py-2 rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md">Paid</button>
+            </div>
+          </div>
+
+          <button id="open-invoice-drawer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-primary text-on-primary hover:bg-brand-indigo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Create Invoice</span>
+          </button>
+        </section>
+
+        <!-- Invoices Table -->
+        <section class="w-full overflow-x-auto bg-surface-container border border-outline-variant rounded-lg">
+          <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-3 text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Invoice ID</span></th>
+                  <th scope="col" class="px-gutter-md py-3 text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Buyer</span></th>
+                  <th scope="col" class="px-gutter-md py-3 text-on-surface-variant text-right"><span data-design-text-token="label-md" class="font-label text-label-md">Invoice Amount</span></th>
+                  <th scope="col" class="px-gutter-md py-3 text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Issue Date</span></th>
+                  <th scope="col" class="px-gutter-md py-3 text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Due Date</span></th>
+                  <th scope="col" class="px-gutter-md py-3 text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Status</span></th>
+                  <th scope="col" class="px-gutter-md py-3 text-on-surface-variant text-right"><span data-design-text-token="label-md" class="font-label text-label-md">Outstanding</span></th>
+                </tr>
+              </thead>
+              <tbody id="invoice-table-body" class="divide-y divide-outline-variant">
+                <tr data-status="overdue" class="invoice-row hover:bg-surface-container-high transition-colors duration-state-change">
+                  <td class="px-gutter-md py-3.5"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">INV-2026-0399</span></td>
+                  <td class="px-gutter-md py-3.5"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Northstar Fabrication</span></td>
+                  <td class="px-gutter-md py-3.5 text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">$10,600.00</span></td>
+                  <td class="px-gutter-md py-3.5 text-on-surface-variant"><span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">Oct 22, 2026</span></td>
+                  <td class="px-gutter-md py-3.5 text-on-surface-variant"><span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">Nov 21, 2026</span></td>
+                  <td class="px-gutter-md py-3.5"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-danger-container text-on-danger-container font-label text-label-sm">Overdue</span></td>
+                  <td class="px-gutter-md py-3.5 text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-danger-container tabular-nums">$10,600.00</span></td>
+                </tr>
+                <tr data-status="overdue" class="invoice-row hover:bg-surface-container-high transition-colors duration-state-change">
+                  <td class="px-gutter-md py-3.5"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">INV-2026-0405</span></td>
+                  <td class="px-gutter-md py-3.5"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Veridian Packaging Co.</span></td>
+                  <td class="px-gutter-md py-3.5 text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">$15,200.00</span></td>
+                  <td class="px-gutter-md py-3.5 text-on-surface-variant"><span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">Oct 29, 2026</span></td>
+                  <td class="px-gutter-md py-3.5 text-on-surface-variant"><span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">Nov 28, 2026</span></td>
+                  <td class="px-gutter-md py-3.5"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-danger-container text-on-danger-container font-label text-label-sm">Overdue</span></td>
+                  <td class="px-gutter-md py-3.5 text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-danger-container tabular-nums">$15,200.00</span></td>
+                </tr>
+                <tr data-status="overdue" class="invoice-row hover:bg-surface-container-high transition-colors duration-state-change">
+                  <td class="px-gutter-md py-3.5"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">INV-2026-0408</span></td>
+                  <td class="px-gutter-md py-3.5"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Meridian Logistics</span></td>
+                  <td class="px-gutter-md py-3.5 text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">$8,450.00</span></td>
+                  <td class="px-gutter-md py-3.5 text-on-surface-variant"><span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">Nov 03, 2026</span></td>
+                  <td class="px-gutter-md py-3.5 text-on-surface-variant"><span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">Dec 03, 2026</span></td>
+                  <td class="px-gutter-md py-3.5"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-danger-container text-on-danger-container font-label text-label-sm">Overdue</span></td>
+                  <td class="px-gutter-md py-3.5 text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-danger-container tabular-nums">$8,450.00</span></td>
+                </tr>
+                <tr data-status="overdue" class="invoice-row hover:bg-surface-container-high transition-colors duration-state-change">
+                  <td class="px-gutter-md py-3.5"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">INV-2026-0411</span></td>
+                  <td class="px-gutter-md py-3.5"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Meridian Logistics</span></td>
+                  <td class="px-gutter-md py-3.5 text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">$4,200.00</span></td>
+                  <td class="px-gutter-md py-3.5 text-on-surface-variant"><span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">Nov 12, 2026</span></td>
+                  <td class="px-gutter-md py-3.5 text-on-surface-variant"><span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">Dec 12, 2026</span></td>
+                  <td class="px-gutter-md py-3.5"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">5d Overdue</span></td>
+                  <td class="px-gutter-md py-3.5 text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-warning tabular-nums">$4,200.00</span></td>
+                </tr>
+                <tr data-status="pending" class="invoice-row hover:bg-surface-container-high transition-colors duration-state-change">
+                  <td class="px-gutter-md py-3.5"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">INV-2026-0421</span></td>
+                  <td class="px-gutter-md py-3.5"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Solstice Retail Group</span></td>
+                  <td class="px-gutter-md py-3.5 text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">$24,800.00</span></td>
+                  <td class="px-gutter-md py-3.5 text-on-surface-variant"><span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">Nov 28, 2026</span></td>
+                  <td class="px-gutter-md py-3.5 text-on-surface-variant"><span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">Dec 28, 2026</span></td>
+                  <td class="px-gutter-md py-3.5"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Pending</span></td>
+                  <td class="px-gutter-md py-3.5 text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">$24,800.00</span></td>
+                </tr>
+                <tr data-status="paid" class="invoice-row hover:bg-surface-container-high transition-colors duration-state-change">
+                  <td class="px-gutter-md py-3.5"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">INV-2026-0415</span></td>
+                  <td class="px-gutter-md py-3.5"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Apex Industrial Supplies</span></td>
+                  <td class="px-gutter-md py-3.5 text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">$18,400.00</span></td>
+                  <td class="px-gutter-md py-3.5 text-on-surface-variant"><span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">Nov 02, 2026</span></td>
+                  <td class="px-gutter-md py-3.5 text-on-surface-variant"><span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">Dec 02, 2026</span></td>
+                  <td class="px-gutter-md py-3.5"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Paid</span></td>
+                  <td class="px-gutter-md py-3.5 text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">$0.00</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="invoice-empty" hidden class="p-gutter-xl text-center">
+            <p class="font-title text-title-md text-on-surface">No matching invoices</p>
+            <p class="font-body text-body-sm text-on-surface-variant mt-1">Adjust your search or status filter to view invoices.</p>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Create Invoice Slide-over Drawer -->
+  <dialog id="create-invoice-drawer" data-component-id="drawer-right" data-component-type="drawer" data-component-variant="right" aria-labelledby="drawer-invoice-title" class="bg-surface-container text-on-surface border-l border-outline-variant w-full max-w-md ml-auto mr-0 my-0 p-0 min-h-screen backdrop:bg-surface/80 backdrop:backdrop-blur-sm">
+    <form id="create-invoice-form" novalidate class="min-h-screen flex flex-col justify-between">
+      <div>
+        <header class="flex items-center justify-between px-gutter-lg py-gutter-md border-b border-outline-variant">
+          <div>
+            <h2 id="drawer-invoice-title" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Create Invoice</h2>
+            <p class="text-body-sm text-on-surface-variant">Record a new receivable in SQLite</p>
+          </div>
+          <button id="close-invoice-drawer" type="button" aria-label="Close drawer" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <div class="p-gutter-lg flex flex-col gap-gutter-md">
+          <div id="invoice-form-error" hidden role="alert" class="p-3 rounded bg-danger-container text-on-danger-container text-body-sm">
+            Please complete all required fields with a valid amount greater than zero.
+          </div>
+
+          <div>
+            <label for="inv-buyer" class="block font-label text-label-md text-on-surface mb-1.5">Buyer</label>
+            <select id="inv-buyer" required class="w-full rounded bg-surface-container-low border border-outline-variant text-on-surface text-body-md focus:border-brand-indigo focus:ring-brand-indigo">
+              <option value>Select a buyer...</option>
+              <option value="Apex Industrial Supplies">Apex Industrial Supplies</option>
+              <option value="Meridian Logistics">Meridian Logistics</option>
+              <option value="Veridian Packaging Co.">Veridian Packaging Co.</option>
+              <option value="Solstice Retail Group">Solstice Retail Group</option>
+              <option value="Northstar Fabrication">Northstar Fabrication</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <div>
+              <label for="inv-number" class="block font-label text-label-md text-on-surface mb-1.5">Invoice Number</label>
+              <input id="inv-number" type="text" value="INV-2026-0425" required class="w-full rounded bg-surface-container-low border border-outline-variant text-on-surface font-mono text-mono-md focus:border-brand-indigo focus:ring-brand-indigo">
+            </div>
+            <div>
+              <label for="inv-amount" class="block font-label text-label-md text-on-surface mb-1.5">Amount (USD)</label>
+              <input id="inv-amount" type="number" step="0.01" min="1" placeholder="4500.00" required class="w-full rounded bg-surface-container-low border border-outline-variant text-on-surface font-mono text-mono-md focus:border-brand-indigo focus:ring-brand-indigo">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <div>
+              <label for="inv-issue" class="block font-label text-label-md text-on-surface mb-1.5">Issue Date</label>
+              <input id="inv-issue" type="date" value="2026-12-17" required class="w-full rounded bg-surface-container-low border border-outline-variant text-on-surface text-body-md focus:border-brand-indigo focus:ring-brand-indigo">
+            </div>
+            <div>
+              <label for="inv-due" class="block font-label text-label-md text-on-surface mb-1.5">Due Date</label>
+              <input id="inv-due" type="date" value="2027-01-16" required class="w-full rounded bg-surface-container-low border border-outline-variant text-on-surface text-body-md focus:border-brand-indigo focus:ring-brand-indigo">
+            </div>
+          </div>
+
+          <div>
+            <label for="inv-desc" class="block font-label text-label-md text-on-surface mb-1.5">Description</label>
+            <textarea id="inv-desc" rows="3" placeholder="Q4 industrial hardware batch &amp; freight..." class="w-full rounded bg-surface-container-low border border-outline-variant text-on-surface text-body-md focus:border-brand-indigo focus:ring-brand-indigo"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <footer class="px-gutter-lg py-gutter-md border-t border-outline-variant flex items-center justify-end gap-gutter-sm bg-surface-container-low">
+        <button id="cancel-invoice-drawer" type="button" class="px-4 py-2 rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container-highest">Cancel</button>
+        <button id="save-invoice-btn" type="submit" class="px-4 py-2 rounded bg-primary text-on-primary hover:bg-brand-indigo font-label text-label-md">Save Invoice</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Toast Notification -->
+  <div id="toast" hidden role="status" class="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 rounded-md bg-success-container text-on-success-container border border-success/40 shadow-lg">
+    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+    <span id="toast-msg" class="font-label text-label-md">Invoice saved to ledger.</span>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('app-sidebar');
+      const collapseBtn = document.getElementById('sidebar-collapse-btn');
+      const collapseIcon = document.getElementById('sidebar-collapse-icon');
+      const labels = document.querySelectorAll('.sidebar-label');
+      let collapsed = false;
+      if (collapseBtn && sidebar) {
+        collapseBtn.addEventListener('click', () => {
+          collapsed = !collapsed;
+          sidebar.classList.toggle('w-60', !collapsed);
+          sidebar.classList.toggle('w-[72px]', collapsed);
+          labels.forEach((el) => el.classList.toggle('hidden', collapsed));
+          collapseIcon.textContent = collapsed ? 'keyboard_double_arrow_right' : 'keyboard_double_arrow_left';
+          collapseBtn.setAttribute('aria-expanded', String(!collapsed));
+        });
+      }
+
+      const mobileDrawer = document.getElementById('mobile-nav-drawer');
+      document.getElementById('mobile-nav-open')?.addEventListener('click', () => mobileDrawer.showModal());
+      document.getElementById('mobile-nav-close')?.addEventListener('click', () => mobileDrawer.close());
+
+      // Search & Filter
+      const searchInput = document.getElementById('invoice-search');
+      const filterChips = document.querySelectorAll('.filter-chip');
+      const rows = document.querySelectorAll('.invoice-row');
+      const emptyState = document.getElementById('invoice-empty');
+      let activeFilter = 'all';
+
+      function applyFilters() {
+        const q = (searchInput?.value || '').toLowerCase().trim();
+        let visible = 0;
+        rows.forEach((row) => {
+          const text = row.textContent.toLowerCase();
+          const status = row.getAttribute('data-status');
+          const matchesFilter = activeFilter === 'all' || status === activeFilter;
+          const matchesQuery = !q || text.includes(q);
+          const show = matchesFilter && matchesQuery;
+          row.classList.toggle('hidden', !show);
+          if (show) visible++;
+        });
+        if (emptyState) emptyState.hidden = visible > 0;
+      }
+
+      searchInput?.addEventListener('input', applyFilters);
+      filterChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          activeFilter = chip.getAttribute('data-filter');
+          filterChips.forEach((c) => {
+            const active = c === chip;
+            c.classList.toggle('bg-primary-container', active);
+            c.classList.toggle('text-on-primary-container', active);
+            c.classList.toggle('border-brand-indigo/30', active);
+            c.classList.toggle('bg-surface-container', !active);
+            c.classList.toggle('text-on-surface-variant', !active);
+          });
+          applyFilters();
+        });
+      });
+
+      // Invoice Drawer
+      const invDrawer = document.getElementById('create-invoice-drawer');
+      const form = document.getElementById('create-invoice-form');
+      const formErr = document.getElementById('invoice-form-error');
+      const toast = document.getElementById('toast');
+      document.getElementById('open-invoice-drawer')?.addEventListener('click', () => {
+        formErr.hidden = true;
+        invDrawer.showModal();
+      });
+      document.getElementById('close-invoice-drawer')?.addEventListener('click', () => invDrawer.close());
+      document.getElementById('cancel-invoice-drawer')?.addEventListener('click', () => invDrawer.close());
+
+      form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const buyer = document.getElementById('inv-buyer').value;
+        const num = document.getElementById('inv-number').value.trim();
+        const amt = parseFloat(document.getElementById('inv-amount').value);
+        if (!buyer || !num || isNaN(amt) || amt <= 0) {
+          formErr.hidden = false;
+          return;
+        }
+        formErr.hidden = true;
+        invDrawer.close();
+        toast.hidden = false;
+        setTimeout(() => { toast.hidden = true; }, 3200);
+      });
+    })();
+  </script>
+
+
+</body></html>

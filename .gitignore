@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Python virtual environments & bytecode
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+
+# Build & test artifacts
+build/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Local SQLite database & WAL/SHM sidecars
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+
+# Environment secrets (keep .env.example tracked)
+.env
+.env.*
+!.env.example
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

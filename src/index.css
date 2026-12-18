@@ -1,0 +1,179 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-surface: #0B1020;
+  --color-on-surface: #F8FAFC;
+  --color-on-surface-variant: #94A3B8;
+  --color-surface-container-low: #10182B;
+  --color-surface-container: #151F35;
+  --color-surface-container-high: #1C2942;
+  --color-surface-container-highest: #243352;
+  --color-outline: #64748B;
+  --color-outline-variant: #26334D;
+  --color-primary: #4F46E5;
+  --color-on-primary: #FFFFFF;
+  --color-brand-indigo: #6366F1;
+  --color-brand-cyan: #22D3EE;
+  --color-primary-container: #23256B;
+  --color-on-primary-container: #E1E0FF;
+  --color-accent: #8B5CF6;
+  --color-accent-container: #2E1A5E;
+  --color-on-accent-container: #E9DDFF;
+  --color-cyan-container: #0D3349;
+  --color-on-cyan-container: #A5F3FC;
+  --color-success: #10B981;
+  --color-success-container: #0B3B2E;
+  --color-on-success-container: #A7F3D0;
+  --color-warning: #F59E0B;
+  --color-warning-container: #452408;
+  --color-on-warning-container: #FDE68A;
+  --color-danger: #EF4444;
+  --color-danger-container: #4C161D;
+  --color-on-danger-container: #FECACA;
+
+  --font-display: "Alatsi", sans-serif;
+  --font-headline: "Alatsi", sans-serif;
+  --font-title: "Instrument Sans", sans-serif;
+  --font-body: "Instrument Sans", sans-serif;
+  --font-label: "Instrument Sans", sans-serif;
+  --font-mono: "Source Code Pro", monospace;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-surface);
+    background-image:
+      radial-gradient(ellipse 80% 50% at 15% -10%, rgba(79, 70, 229, 0.12), transparent),
+      radial-gradient(ellipse 60% 40% at 90% 0%, rgba(34, 211, 238, 0.06), transparent);
+    background-attachment: fixed;
+    color: var(--color-on-surface);
+    font-family: var(--font-body);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle fintech glass card surface */
+.fintech-card {
+  background-color: rgba(21, 31, 53, 0.88);
+  border: 1px solid rgba(38, 51, 77, 0.95);
+  box-shadow: 0 1px 2px rgba(2, 6, 23, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.fintech-card-interactive {
+  background-color: rgba(21, 31, 53, 0.88);
+  border: 1px solid rgba(38, 51, 77, 0.95);
+  box-shadow: 0 1px 2px rgba(2, 6, 23, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
+}
+
+.fintech-card-interactive:hover {
+  border-color: rgba(99, 102, 241, 0.48);
+  background-color: rgba(28, 41, 66, 0.9);
+}
+
+/* Custom typography helper classes */
+.text-display-lg {
+  font-size: 32px;
+  line-height: 38px;
+  letter-spacing: -0.5px;
+  font-weight: 400;
+}
+
+.text-display-lg-mobile {
+  font-size: 26px;
+  line-height: 32px;
+  letter-spacing: -0.25px;
+  font-weight: 400;
+}
+
+.text-headline-lg {
+  font-size: 24px;
+  line-height: 30px;
+  letter-spacing: -0.25px;
+  font-weight: 400;
+}
+
+.text-headline-md {
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: -0.1px;
+  font-weight: 400;
+}
+
+.text-title-md {
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: 0px;
+  font-weight: 600;
+}
+
+.text-body-md {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+
+.text-body-sm {
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: 0.1px;
+  font-weight: 400;
+}
+
+.text-label-lg {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  font-weight: 600;
+}
+
+.text-label-md {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+}
+
+.text-label-sm {
+  font-size: 11px;
+  line-height: 14px;
+  letter-spacing: 0.4px;
+  font-weight: 600;
+}
+
+.text-mono-md {
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0px;
+  font-weight: 500;
+}
+
+.text-mono-sm {
+  font-size: 11px;
+  line-height: 14px;
+  letter-spacing: 0.4px;
+  font-weight: 600;
+}

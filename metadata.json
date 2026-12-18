@@ -1,0 +1,6 @@
+{
+  "name": "PAYMIND AI",
+  "description": "AI-powered accounts receivable and collections workbench with persistent buyer memory and human-in-the-loop reminder approval.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
